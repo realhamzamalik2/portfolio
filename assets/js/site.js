@@ -167,7 +167,7 @@
       const dia = q('.d-dia'); dia.dataset.kind = c.kind; dia.classList.remove('in'); fillDiagram(dia);
       requestAnimationFrame(() => requestAnimationFrame(() => dia.classList.add('in')));
       q('.d-role').textContent = c.role;
-      q('.d-stack').textContent = c.stack;
+      q('.d-tools').innerHTML = c.toolsHtml || ''; // built by the page generator, not user input
       const linkRow = q('.d-link-row');
       if (c.href) { linkRow.hidden = false; const a = q('.d-link'); a.href = c.href; a.textContent = c.hrefLabel + ' ↗'; } else { linkRow.hidden = true; }
       q('.d-approach').textContent = c.approach;
