@@ -163,6 +163,14 @@ h1.name{margin:0;font-size:clamp(48px,8vw,80px);font-weight:800;line-height:1;le
 .dia .ar{stroke:var(--muted);stroke-width:1.4;fill:none}
 .dia .ah{fill:var(--muted)}
 .dia .flow{fill:var(--accent-strong);opacity:0}
+.dia .lane{fill:var(--surface);opacity:.7}
+.dia .lane2{fill:color-mix(in srgb,var(--line) 55%,var(--surface))}
+.dia .ln{fill:var(--accent);font-size:10.5px;font-weight:700}
+.dia .st{fill:var(--text);font-size:10.5px;font-weight:500}
+.dia .sn{fill:var(--accent);font-weight:700}
+.dia .al{fill:var(--muted);font-size:10px}
+.dia .ar2{stroke:var(--muted);stroke-width:1.3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease}
+.dia.in .ar2{stroke-dashoffset:0}
 .dia .bar,.dia .bar2{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
 .dia.in .bar,.dia.in .bar2{transform:scaleX(1)}
 .dia.in .bar2{transition-delay:.15s}
@@ -323,7 +331,7 @@ body.drawer-open .drawer{transform:none;visibility:visible;transition:transform 
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   .reveal{opacity:1;transform:none}
   .dia .bar,.dia .bar2,.tl-bar{transform:none}
-  .dia .ar{stroke-dashoffset:0}
+  .dia .ar,.dia .ar2{stroke-dashoffset:0}
   .thesis .w{color:var(--text)}
   .thesis mark{background-size:100% 100%;color:var(--accent-ink)}
   .ticket{transform:none !important}
