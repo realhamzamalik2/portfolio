@@ -176,6 +176,7 @@
       if (c.video) {
         fig.hidden = false; fig.querySelector('figcaption').textContent = c.videoCaption || '';
         if (vid.getAttribute('src') !== c.video) { vid.poster = c.poster || ''; vid.src = c.video; }
+        vid.style.aspectRatio = c.ratio || '';
         if (!reduce.matches) { const p = vid.play(); p && p.catch(() => {}); }
       } else { vid.pause(); fig.hidden = true; }
       q('.d-results').innerHTML = c.results.map((r) => '<div class="result"><b>' + esc(r.v) + '</b><span>' + esc(r.l) + '</span></div>').join('');
