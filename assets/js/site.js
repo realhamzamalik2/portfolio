@@ -115,6 +115,18 @@
     start();
   }
 
+  /* ---------- certificate tickets tilt toward the pointer ---------- */
+  if (!reduce.matches && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+
   /* ---------- toast ---------- */
   const toast = document.createElement('div');
   toast.className = 'toast'; toast.setAttribute('role', 'status');
