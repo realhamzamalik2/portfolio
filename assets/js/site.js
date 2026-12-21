@@ -56,60 +56,74 @@
   const watch = (el) => { reduce.matches ? el.classList.add('in') : io.observe(el); };
   document.querySelectorAll('.reveal, .dia, .timeline, .thesis').forEach(watch);
 
-  /* ---------- hero: an "attention field" that follows the pointer ---------- */
+  /* ---------- hero: an "attention graph" around the portrait ----------
+     Points drift around the photo, joined to it by lines whose weight pulses,
+     like attention weights. It stays on the photo side and fades before the text. */
   const canvas = document.querySelector('.hero canvas');
-  if (canvas && canvas.getContext) {
+  const portrait = document.querySelector('.hero .portrait-frame');
+  if (canvas && canvas.getContext && portrait) {
     const ctx = canvas.getContext('2d');
     const hero = canvas.parentElement;
-    let W = 0, H = 0, dpr = 1, dots = [], colDot = '#CDD2D9', colAcc = '#7FA51A', raf = 0, visible = true;
-    const focus = { x: 0.72, y: 0.42, tx: 0.72, ty: 0.42, user: false, t: 0 };
+    let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 200, raf = 0, visible = true, t = 0;
+    let colLine = '#CDD2D9', colAcc = '#7FA51A';
+    const pointer = { x: -9999, y: -9999 };
+    const nodes = Array.from({ length: 28 }, (_, i) => ({
+      a: (i / 28) * Math.PI * 2 + Math.random() * 0.2, r: 0.85 + Math.random() * 0.75,
+      spin: (Math.random() < 0.5 ? -1 : 1) * (0.0006 + Math.random() * 0.0012),
+      ph: Math.random() * Math.PI * 2, sp: 0.4 + Math.random() * 0.8
+    }));
     const readColors = () => {
       const cs = getComputedStyle(document.body);
-      colDot = cs.getPropertyValue('--dot').trim() || colDot;
+      colLine = cs.getPropertyValue('--dot').trim() || colLine;
       colAcc = cs.getPropertyValue('--accent-strong').trim() || colAcc;
     };
-    const resize = () => {
+    const measure = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = hero.clientWidth; H = hero.clientHeight;
+      const cr = canvas.getBoundingClientRect(), pr = portrait.getBoundingClientRect();
+      W = cr.width; H = cr.height;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dots = [];
-      const gap = 26;
-      for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) dots.push(x, y);
+      cx = pr.left - cr.left + pr.width / 2; cy = pr.top - cr.top + pr.height / 2;
+      R = Math.max(pr.width, pr.height) * 0.62;
     };
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
-      const fx = focus.x * W, fy = focus.y * H, s2 = 2 * 150 * 150;
-      for (let i = 0; i < dots.length; i += 2) {
-        const dx = dots[i] - fx, dy = dots[i + 1] - fy;
-        const w = Math.exp(-(dx * dx + dy * dy) / s2);
-        ctx.globalAlpha = 0.55 + w * 0.45;
-        ctx.fillStyle = w > 0.12 ? colAcc : colDot;
-        ctx.beginPath();
-        ctx.arc(dots[i], dots[i + 1], 1.1 + w * 2.6, 0, 6.283);
-        ctx.fill();
+      const pts = nodes.map((n) => {
+        const x = cx + Math.cos(n.a) * R * n.r * 1.0, y = cy + Math.sin(n.a) * R * n.r * 0.95;
+        let w = Math.pow(Math.max(0, Math.sin(t * n.sp + n.ph)), 6);
+        const d = Math.hypot(x - pointer.x, y - pointer.y);
+        w = Math.max(w, Math.exp(-(d * d) / (2 * 90 * 90)));
+        return { x, y, w };
+      });
+      for (let i = 0; i < pts.length; i++) {             // faint ring between neighbours
+        const p = pts[i], q = pts[(i + 1) % pts.length];
+        ctx.globalAlpha = 0.35; ctx.strokeStyle = colLine; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+      }
+      for (const p of pts) {                              // attention lines into the photo
+        ctx.globalAlpha = 0.18 + p.w * 0.75; ctx.strokeStyle = p.w > 0.25 ? colAcc : colLine; ctx.lineWidth = 1 + p.w * 1.6;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(cx, cy); ctx.stroke();
+      }
+      for (const p of pts) {
+        ctx.globalAlpha = 0.6 + p.w * 0.4; ctx.fillStyle = p.w > 0.25 ? colAcc : colLine;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 + p.w * 3.2, 0, 6.283); ctx.fill();
+        if (p.w > 0.5) { ctx.globalAlpha = (p.w - 0.5) * 0.5; ctx.beginPath(); ctx.arc(p.x, p.y, 9 + p.w * 6, 0, 6.283); ctx.fill(); }
       }
       ctx.globalAlpha = 1;
     };
     const tick = () => {
-      raf = 0;
-      if (!visible) return;
-      focus.t += 0.004;
-      if (!focus.user) { focus.tx = 0.62 + 0.22 * Math.cos(focus.t); focus.ty = 0.45 + 0.25 * Math.sin(focus.t * 1.3); }
-      focus.x += (focus.tx - focus.x) * 0.08; focus.y += (focus.ty - focus.y) * 0.08;
-      draw();
-      raf = requestAnimationFrame(tick);
+      raf = 0; if (!visible) return;
+      t += 0.016; nodes.forEach((n) => { n.a += n.spin; });
+      draw(); raf = requestAnimationFrame(tick);
     };
     const start = () => { if (!raf && !reduce.matches) raf = requestAnimationFrame(tick); };
     const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
-    readColors(); resize(); draw();
-    window.addEventListener('resize', () => { resize(); draw(); });
-    window.addEventListener('themechange', () => { requestAnimationFrame(() => { readColors(); draw(); }); });
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      focus.tx = (e.clientX - r.left) / r.width; focus.ty = (e.clientY - r.top) / r.height; focus.user = true;
-    });
-    hero.addEventListener('pointerleave', () => { focus.user = false; });
+    readColors(); measure(); draw();
+    window.addEventListener('resize', () => { measure(); draw(); });
+    window.addEventListener('load', () => { measure(); draw(); });
+    window.addEventListener('themechange', () => requestAnimationFrame(() => { readColors(); draw(); }));
+    hero.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', () => { pointer.x = pointer.y = -9999; });
     new IntersectionObserver((en) => { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(hero);
     reduce.addEventListener && reduce.addEventListener('change', () => { reduce.matches ? (stop(), draw()) : start(); });
     start();

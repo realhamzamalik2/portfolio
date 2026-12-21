@@ -82,7 +82,8 @@ button{font:inherit;color:inherit}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate}
-.hero canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero canvas{position:absolute;top:0;bottom:0;right:0;left:42%;z-index:-1;width:58%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+@media (max-width:900px){.hero canvas{left:0;width:100%;top:auto;height:62%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}}
 .hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:84px;padding-bottom:64px}
 .hero-copy{flex:999 1 540px;min-width:0}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin:0 0 22px}
