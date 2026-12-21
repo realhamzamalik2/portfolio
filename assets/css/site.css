@@ -98,12 +98,6 @@ h1.name{margin:0;font-size:clamp(48px,8vw,80px);font-weight:800;line-height:1;le
 .portrait-frame{position:relative;border-radius:26px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow)}
 .portrait-frame img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .portrait:hover .portrait-frame img{transform:scale(1.03)}
-.portrait-frame::after{content:"";position:absolute;left:8%;right:8%;height:2px;top:12%;background:var(--accent-fill);box-shadow:0 0 14px 2px var(--accent-fill);opacity:.85;animation:scan 3.4s ease-in-out infinite}
-@keyframes scan{0%,100%{top:12%}50%{top:86%}}
-.float{position:absolute;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite}
-.float-a{top:0;left:0}
-.float-b{bottom:0;right:0;background:var(--accent-fill);color:var(--accent-ink);border-color:transparent;font-family:var(--mono);font-size:12px;animation-delay:-3s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
 /* ---------- proof strip ---------- */
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
@@ -322,6 +316,5 @@ body.drawer-open .drawer{transform:none;visibility:visible;transition:transform 
   .dia .ar{stroke-dashoffset:0}
   .thesis .w{color:var(--text)}
   .thesis mark{background-size:100% 100%;color:var(--accent-ink)}
-  .portrait-frame::after{display:none}
   .ticket{transform:none !important}
 }
