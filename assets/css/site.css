@@ -183,6 +183,20 @@ h1.name{margin:0;font-size:clamp(48px,8vw,80px);font-weight:800;line-height:1;le
 @keyframes flow{0%{opacity:0;transform:translateX(0)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateX(var(--dx,400px))}}
 
 .foot-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn-bib svg{width:13px;height:13px}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.all-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}
+.all-row .note{font-size:14px;color:var(--muted)}
+.page-top{padding-top:56px}
+.crumb{margin:0 0 18px;font-size:14px}
+.crumb a{color:var(--muted);font-weight:600}
+.crumb a:hover{color:var(--text)}
+.dia .op{stroke:var(--muted);stroke-width:1.4;fill:none}
+@media (min-width:960px){
+  .work-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:stretch}
+  .work-wide .work-body{padding:18px 18px 8px}
+  .work-wide h3{font-size:30px}
+}
 .btn-demo{background:var(--accent-fill);color:var(--accent-ink);border-color:var(--accent-fill)}
 .btn-demo:hover{color:var(--accent-ink)}
 .btn-demo svg{width:12px;height:12px}

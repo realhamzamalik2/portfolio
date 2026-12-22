@@ -171,6 +171,7 @@
       const linkRow = q('.d-link-row');
       if (c.href) { linkRow.hidden = false; const a = q('.d-link'); a.href = c.href; a.textContent = c.hrefLabel + ' ↗'; } else { linkRow.hidden = true; }
       q('.d-approach').textContent = c.approach;
+      const bibRow = q('.d-bib-row'); bibRow.hidden = !c.bib; q('.d-bib').dataset.bib = c.id;
       const note = q('.d-note'); note.hidden = !c.note; note.textContent = c.note || '';
       const fig = q('.d-video'), vid = fig.querySelector('video');
       if (c.video) {
@@ -205,7 +206,15 @@
       lastFocus && lastFocus.focus && lastFocus.focus();
     };
     const step = (d) => { const i = (idx + d + cases.length) % cases.length; open(ids[i]); };
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', async (e) => {
+      const bb = e.target.closest('[data-bib]');
+      if (bb) {
+        e.preventDefault();
+        const c = cases.find((x) => x.id === bb.dataset.bib);
+        if (!c || !c.bib) return;
+        try { await navigator.clipboard.writeText(c.bib); say('BibTeX copied'); } catch (err) { say('Copy failed'); }
+        return;
+      }
       const b = e.target.closest('[data-case]'); if (b) { e.preventDefault(); open(b.dataset.case); }
     });
     q('.close').addEventListener('click', close);
