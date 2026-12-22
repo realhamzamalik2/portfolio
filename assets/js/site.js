@@ -22,19 +22,41 @@
   const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
   sysDark.addEventListener && sysDark.addEventListener('change', (e) => { if (!saved()) applyTheme(e.matches ? 'dark' : 'light'); });
 
-  /* ---------- AI | GEO switch pill ---------- */
+  /* ---------- AI | GEO switch: sliding pill, hover peek, slide then go ---------- */
   const sw = document.querySelector('.mode-switch');
   if (sw) {
     const pill = sw.querySelector('.pill');
-    const place = () => {
-      const cur = sw.querySelector('[aria-current="page"]');
-      if (!cur || !pill) return;
-      pill.style.left = cur.offsetLeft + 'px';
-      pill.style.width = cur.offsetWidth + 'px';
+    const cur = () => sw.querySelector('[aria-current="page"]');
+    const moveTo = (el, extra = 0, side = 0) => {
+      if (!el || !pill) return;
+      pill.style.left = (el.offsetLeft - (side < 0 ? extra : 0)) + 'px';
+      pill.style.width = (el.offsetWidth + extra) + 'px';
     };
-    place();
+    const place = () => moveTo(cur());
+    // arrive from the other side, so the pill slides into place
+    let from = null;
+    try { from = sessionStorage.getItem('swFrom'); sessionStorage.removeItem('swFrom'); } catch (e) {}
+    const fromEl = from && sw.querySelector(`[data-mode="${from}"]`);
+    if (fromEl && fromEl !== cur() && !reduce.matches) {
+      pill.classList.add('no-anim'); moveTo(fromEl);
+      requestAnimationFrame(() => requestAnimationFrame(() => { pill.classList.remove('no-anim'); place(); }));
+    } else { place(); }
     window.addEventListener('resize', place);
     document.fonts && document.fonts.ready.then(place);
+    sw.querySelectorAll('a').forEach((a) => {
+      if (a === cur()) return;
+      const side = a.offsetLeft > cur().offsetLeft ? 1 : -1;
+      a.addEventListener('mouseenter', () => moveTo(cur(), 8, side));
+      a.addEventListener('mouseleave', () => { if (!sw.classList.contains('going')) place(); });
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        try { sessionStorage.setItem('swFrom', cur().dataset.mode); } catch (err) {}
+        if (reduce.matches) return;
+        e.preventDefault();
+        sw.classList.add('going'); a.classList.add('to'); moveTo(a);
+        setTimeout(() => { location.href = a.href; }, 300);
+      });
+    });
   }
 
   /* ---------- diagrams: one SVG source per kind, cloned where needed ---------- */

@@ -46,10 +46,22 @@ button{font:inherit;color:inherit}
 .nav a{text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:9px;transition:color .2s,background .2s}
 .nav a:hover{color:var(--text);background:var(--surface)}
 .header-right{display:flex;align-items:center;gap:10px}
-.mode-switch{position:relative;display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-family:var(--mono);font-size:12px;font-weight:600}
-.mode-switch a{position:relative;z-index:1;text-decoration:none;padding:7px 14px;border-radius:999px;color:var(--muted);transition:color .25s}
-.mode-switch a[aria-current="page"]{color:var(--accent-ink)}
-.mode-switch .pill{position:absolute;top:3px;bottom:3px;border-radius:999px;background:var(--accent-fill);transition:left .35s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1)}
+.mode-switch{position:relative;display:flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-family:var(--mono);font-size:12.5px;font-weight:700;box-shadow:inset 0 1px 2px rgba(0,0,0,.06);transition:border-color .25s,box-shadow .25s}
+.mode-switch:hover{border-color:var(--accent);box-shadow:inset 0 1px 2px rgba(0,0,0,.06),0 0 0 4px color-mix(in srgb,var(--accent-fill) 22%,transparent)}
+.mode-switch a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:8px 15px;border-radius:999px;color:var(--muted);cursor:pointer;transition:color .25s,background-color .25s,transform .15s}
+.mode-switch a svg{width:14px;height:14px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.mode-switch a:not([aria-current="page"]):hover{color:var(--text);background:color-mix(in srgb,var(--accent-fill) 20%,transparent)}
+.mode-switch a:hover svg{transform:rotate(-12deg) scale(1.12)}
+.mode-switch a:active{transform:scale(.93)}
+.mode-switch a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mode-switch a[aria-current="page"],.mode-switch a.to{color:var(--accent-ink)}
+.mode-switch.going a[aria-current="page"]:not(.to){color:var(--muted)}
+.mode-switch a:not([aria-current="page"])::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--accent-fill);animation:swHint 1.6s ease-out 1.2s 3 both}
+@keyframes swHint{0%{transform:scale(.4);opacity:0}30%{opacity:1}100%{transform:scale(2.2);opacity:0}}
+.mode-switch a[data-tip]::before{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font-family:var(--font);font-weight:500;font-size:12px;padding:5px 9px;border-radius:8px;background:var(--text);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.mode-switch a:not([aria-current="page"]):hover::before{opacity:1;transform:translate(-50%,0)}
+.mode-switch .pill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--accent-fill);box-shadow:0 2px 10px color-mix(in srgb,var(--accent-fill) 55%,transparent);transition:left .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1)}
+.mode-switch .pill.no-anim{transition:none}
 .icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:transform .2s,border-color .2s}
 .icon-btn:hover{border-color:var(--accent-strong);transform:rotate(-12deg)}
 .icon-btn svg{width:16px;height:16px}
@@ -96,8 +108,7 @@ h1.name{margin:0;font-size:clamp(48px,8vw,80px);font-weight:800;line-height:1;le
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .portrait{flex:1 1 280px;max-width:380px;position:relative;padding:18px}
 .portrait-frame{position:relative;border-radius:26px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow)}
-.portrait-frame img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.portrait:hover .portrait-frame img{transform:scale(1.03)}
+.portrait-frame img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;image-rendering:auto}
 
 /* ---------- proof strip ---------- */
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
