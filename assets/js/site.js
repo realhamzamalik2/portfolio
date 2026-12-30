@@ -67,6 +67,8 @@
   document.querySelectorAll('.dia[data-kind]').forEach(fillDiagram);
 
 
+
+
   /* ---------- how i work ---------- */
   document.querySelectorAll('.hw').forEach((hw) => {
     const steps = [...hw.querySelectorAll('.hw-step')];
