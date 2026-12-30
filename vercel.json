@@ -1,34 +1,6 @@
 {
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "geo.realhamzamalik.com"
-        }
-      ],
-      "destination": "/geo/index.html"
-    },
-    {
-      "source": "/:page(google|naver|method|tools)",
-      "has": [
-        {
-          "type": "host",
-          "value": "geo.realhamzamalik.com"
-        }
-      ],
-      "destination": "/geo/:page/index.html"
-    },
-    {
-      "source": "/:page(google|naver|method|tools)/",
-      "has": [
-        {
-          "type": "host",
-          "value": "geo.realhamzamalik.com"
-        }
-      ],
-      "destination": "/geo/:page/index.html"
-    }
+  "routes": [
+    { "src": "/", "has": [{ "type": "host", "value": "geo.realhamzamalik.com" }], "dest": "/geo/index.html" },
+    { "src": "/(google|naver|method|tools)/?", "has": [{ "type": "host", "value": "geo.realhamzamalik.com" }], "dest": "/geo/$1/index.html" }
   ]
 }
