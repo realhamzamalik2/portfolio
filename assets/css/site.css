@@ -426,3 +426,55 @@ body.drawer-open .drawer{transform:none;visibility:visible;transition:transform 
 }
 @media (prefers-reduced-motion:reduce){.hw-steps::after,.hw-step,.hw .dia .stp{transition:none}}
 /* end how i work */
+
+
+
+
+/* GEO pages: playbooks, deliverables, compare */
+.nav a[aria-current="page"]{color:var(--text);font-weight:600}
+.pb-hero .kicker{margin-top:4px}
+.pb-title{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0 0 14px;max-width:16ch}
+.pb-lead{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--body);max-width:62ch;margin:0 0 30px}
+.pb-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pb-stat{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:18px 20px}
+.pb-stat b{display:block;font-size:clamp(28px,3vw,38px);line-height:1;letter-spacing:-.02em;color:var(--accent);margin-bottom:8px}
+.pb-stat span{font-size:14px;line-height:1.45;color:var(--body)}
+.hw-proof{margin:2px 0 12px;padding:10px 12px;border-left:3px solid var(--accent-fill);background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:14px;line-height:1.5;color:var(--text)}
+.hw-proof span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.pb-deliv{padding:22px}
+.pb-deliv .num{font-family:var(--mono);font-size:12px;color:var(--accent);margin:0 0 8px}
+.pb-deliv h3{font-size:18px;margin:0 0 6px}
+.pb-deliv p{margin:0;color:var(--body);font-size:15px;line-height:1.55}
+.cmp{padding:6px 8px;overflow-x:auto}
+.cmp table{width:100%;border-collapse:collapse;min-width:560px}
+.cmp th,.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px;line-height:1.5}
+.cmp thead th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cmp tbody th{font-weight:600;color:var(--text);width:24%}
+.cmp td{color:var(--body)}
+.cmp td:last-child{color:var(--text)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.pb-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 30px}
+.pb-cta h2{margin:0 0 6px;font-size:26px}.pb-cta p{margin:0;color:var(--body)}
+.pb-cta-btns{display:flex;gap:10px;flex-wrap:wrap}
+.pb-src-sec{padding-top:0}
+.pb-src{font-size:13px;color:var(--muted);margin:0}
+.pb-src a{color:var(--muted);text-decoration:underline}
+.pb-card{display:flex;flex-direction:column;gap:10px;padding:26px;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pb-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent-strong) 45%,var(--line));color:inherit}
+.pb-eng{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0}
+.pb-card h3{margin:0;font-size:24px}
+.pb-card p{margin:0;color:var(--body)}
+.pb-card ul{margin:4px 0 6px;padding:0;list-style:none;display:grid;gap:6px}
+.pb-card li{position:relative;padding-left:20px;font-size:14.5px;color:var(--text)}
+.pb-card li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--accent-fill)}
+.pb-go{margin-top:auto;font-weight:600;color:var(--accent)}
+@media (max-width:760px){.pb-stats{grid-template-columns:1fr}.pb-cta{padding:22px}
+  .cmp table{min-width:0}.cmp thead{display:none}.cmp tr{display:block;padding:12px 6px;border-bottom:1px solid var(--line)}.cmp tr:last-child{border-bottom:0}
+  .cmp th,.cmp td{display:block;border:0;padding:3px 8px;width:auto}.cmp tbody th{font-size:15px;margin-bottom:4px;width:auto}
+  .cmp td::before{content:attr(data-l);display:inline-block;min-width:64px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
+.tool-card{display:flex;flex-direction:column;gap:6px}
+.tool-card .num{font-family:var(--mono);font-size:12px;color:var(--accent);margin:0}
+.tool-card h3{margin:0;font-size:20px}
+.tool-card p{margin:0 0 8px;color:var(--body)}
+.tool-card .foot-btns{margin-top:auto}
+/* end geo pages */

@@ -1,0 +1,34 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "geo.realhamzamalik.com"
+        }
+      ],
+      "destination": "/geo/index.html"
+    },
+    {
+      "source": "/:page(google|naver|method|tools)",
+      "has": [
+        {
+          "type": "host",
+          "value": "geo.realhamzamalik.com"
+        }
+      ],
+      "destination": "/geo/:page/index.html"
+    },
+    {
+      "source": "/:page(google|naver|method|tools)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "geo.realhamzamalik.com"
+        }
+      ],
+      "destination": "/geo/:page/index.html"
+    }
+  ]
+}
