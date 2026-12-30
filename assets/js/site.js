@@ -66,6 +66,36 @@
   };
   document.querySelectorAll('.dia[data-kind]').forEach(fillDiagram);
 
+
+  /* ---------- how i work ---------- */
+  document.querySelectorAll('.hw').forEach((hw) => {
+    const steps = [...hw.querySelectorAll('.hw-step')];
+    const list = hw.querySelector('.hw-steps');
+    const set = (n) => {
+      hw.dataset.active = n;
+      steps.forEach((s, i) => { s.classList.toggle('on', i === n - 1); s.classList.toggle('done', i < n - 1); });
+      list.style.setProperty('--p', steps.length > 1 ? (n - 1) / (steps.length - 1) : 0);
+      hw.querySelector('.hw-i').textContent = n;
+      hw.querySelector('.hw-t').textContent = steps[n - 1].querySelector('h4').textContent;
+    };
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) set(+e.target.dataset.s); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => {
+      io.observe(s);
+      s.addEventListener('click', (e) => { if (!e.target.closest('.hw-tool')) set(+s.dataset.s); });
+    });
+  });
+  document.querySelectorAll('.hw-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.hw-tab').forEach((x) => x.setAttribute('aria-selected', String(x === tab)));
+      document.querySelectorAll('.hw').forEach((h) => { h.hidden = h.dataset.fw !== tab.dataset.fw; });
+      const h = document.querySelector(`.hw[data-fw="${tab.dataset.fw}"]`);
+      h && h.querySelectorAll('.dia').forEach((d) => d.classList.add('in'));
+    });
+  });
+  /* ---------- end how i work ---------- */
+
   /* ---------- thesis: words light up ---------- */
   document.querySelectorAll('[data-words]').forEach((p) => {
     p.querySelectorAll('.w').forEach((w, i) => { w.style.transitionDelay = (i * 0.045) + 's'; });
