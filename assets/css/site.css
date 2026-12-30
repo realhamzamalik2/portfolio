@@ -365,3 +365,27 @@ body.drawer-open .drawer{transform:none;visibility:visible;transition:transform 
   .thesis mark{background-size:100% 100%;color:var(--accent-ink)}
   .ticket{transform:none !important}
 }
+
+/* screenshot gallery in briefs */
+.d-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 4px}
+.d-shots figure{margin:0}
+.d-shots figure:first-child:nth-last-child(odd),.d-shots figure:only-child{grid-column:1/-1}
+.d-shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;transition:transform .25s,box-shadow .25s}
+.d-shots a:hover img{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.14)}
+.d-shots figcaption{margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.btn-shots svg{width:14px;height:14px}
+@media (max-width:640px){.d-shots{grid-template-columns:1fr}}
+
+/* How I work: frameworks, styled apart from project cards */
+.method-list{display:grid;gap:26px}
+.method{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center;padding:34px 36px;border-radius:24px;border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent-fill) 12%,var(--bg)),var(--bg) 70%)}
+.method:nth-child(even) .method-text{order:2}
+.method .m-num{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.method .m-num::after{content:"";flex:0 0 46px;height:1px;background:color-mix(in srgb,var(--accent) 55%,transparent)}
+.method h3{font-size:clamp(24px,2.4vw,32px);line-height:1.12;margin:0 0 12px}
+.method .m-lead{color:var(--muted);margin:0 0 16px;line-height:1.6}
+.method .m-points{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.method .m-points li{position:relative;padding-left:26px;font-size:14.5px;line-height:1.5}
+.method .m-points li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent-fill);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--accent-fill) 35%,var(--bg))}
+.method .dia{background:none;border:0;padding:0;box-shadow:none}
+@media (max-width:900px){.method{grid-template-columns:1fr;padding:24px 20px;gap:22px}.method:nth-child(even) .method-text{order:0}}

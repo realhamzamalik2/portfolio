@@ -193,6 +193,11 @@
       const linkRow = q('.d-link-row');
       if (c.href) { linkRow.hidden = false; const a = q('.d-link'); a.href = c.href; a.textContent = c.hrefLabel + ' ↗'; } else { linkRow.hidden = true; }
       q('.d-approach').textContent = c.approach;
+      const sh = q('.d-shots');
+      if (sh) {
+        sh.hidden = !(c.shots && c.shots.length);
+        sh.innerHTML = (c.shots || []).map((s) => `<figure><a href="${s.src}" target="_blank" rel="noopener"><img src="${s.src}" alt="${s.cap.replace(/"/g, '&quot;')}" loading="lazy"></a><figcaption>${s.cap}</figcaption></figure>`).join('');
+      }
       const bibRow = q('.d-bib-row'); bibRow.hidden = !c.bib; q('.d-bib').dataset.bib = c.id;
       const note = q('.d-note'); note.hidden = !c.note; note.textContent = c.note || '';
       const fig = q('.d-video'), vid = fig.querySelector('video');
@@ -237,7 +242,11 @@
         try { await navigator.clipboard.writeText(c.bib); say('BibTeX copied'); } catch (err) { say('Copy failed'); }
         return;
       }
-      const b = e.target.closest('[data-case]'); if (b) { e.preventDefault(); open(b.dataset.case); }
+      const b = e.target.closest('[data-case]');
+      if (b) {
+        e.preventDefault(); open(b.dataset.case);
+        if (b.dataset.goto === 'shots') setTimeout(() => { const s = document.querySelector('.drawer .d-shots'); s && !s.hidden && s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 380);
+      }
     });
     q('.close').addEventListener('click', close);
     q('.prev').addEventListener('click', () => step(-1));
