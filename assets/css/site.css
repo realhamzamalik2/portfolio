@@ -432,6 +432,7 @@ body.drawer-open .drawer{transform:none;visibility:visible;transition:transform 
 
 
 
+
 /* GEO pages: playbooks, deliverables, compare */
 .nav a[aria-current="page"]{color:var(--text);font-weight:600}
 .pb-hero .kicker{margin-top:4px}
@@ -479,4 +480,6 @@ body.drawer-open .drawer{transform:none;visibility:visible;transition:transform 
 .tool-card h3{margin:0;font-size:20px}
 .tool-card p{margin:0 0 8px;color:var(--body)}
 .tool-card .foot-btns{margin-top:auto}
+.more-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.more-row span{color:var(--muted);font-size:14px}
 /* end geo pages */
